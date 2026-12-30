@@ -1,0 +1,6 @@
+{
+  "name": "Cylone.Ai",
+  "description": "Cylone.Ai is a futuristic bilingual (English & Sinhala) AI assistant for chat, writing, coding, and image generation.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

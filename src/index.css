@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", "Noto Sans Sinhala", sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-void: #040812;
+  --color-abyss: #060d1b;
+  --color-surface: #0b1426;
+  --color-surface-elevated: #0f1c33;
+  --color-electric: #3b82f6;
+  --color-electric-bright: #60a5fa;
+  --color-cyan-glow: #22d3ee;
+  --color-cyan-deep: #06b6d4;
+}
+
+:root {
+  color-scheme: dark;
+  background-color: #040812;
+  color: #eef2f7;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #040812;
+  font-family: var(--font-sans);
+  overflow: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-panel {
+  background: rgba(10, 19, 36, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.glass-surface {
+  background: rgba(12, 22, 42, 0.56);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.glass-input {
+  background: rgba(7, 14, 28, 0.82);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(96, 165, 250, 0.18);
+  box-shadow: 0 20px 50px -24px rgba(2, 6, 23, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.glass-input:focus-within {
+  border-color: rgba(34, 211, 238, 0.45);
+  box-shadow: 0 24px 60px -24px rgba(6, 182, 212, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Subtle custom dark scrollbar */
+.cylone-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.28) transparent;
+}
+.cylone-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.cylone-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.cylone-scroll::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.28);
+  border-radius: 9999px;
+}
+.cylone-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.4);
+}
+
+/* Markdown prose polish */
+.cylone-prose {
+  font-size: 0.9375rem;
+  line-height: 1.72;
+  color: #e2e8f0;
+  letter-spacing: 0.008em;
+}
+.cylone-prose p {
+  margin: 0.65rem 0;
+}
+.cylone-prose p:first-child {
+  margin-top: 0;
+}
+.cylone-prose p:last-child {
+  margin-bottom: 0;
+}
+.cylone-prose h1,
+.cylone-prose h2,
+.cylone-prose h3,
+.cylone-prose h4 {
+  font-family: var(--font-display);
+  color: #f8fafc;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin: 1.25rem 0 0.55rem;
+  line-height: 1.3;
+}
+.cylone-prose h1 { font-size: 1.35rem; }
+.cylone-prose h2 { font-size: 1.18rem; }
+.cylone-prose h3 { font-size: 1.05rem; }
+.cylone-prose ul,
+.cylone-prose ol {
+  margin: 0.55rem 0;
+  padding-left: 1.4rem;
+}
+.cylone-prose ul {
+  list-style-type: disc;
+}
+.cylone-prose ol {
+  list-style-type: decimal;
+}
+.cylone-prose li {
+  margin: 0.28rem 0;
+}
+.cylone-prose strong {
+  color: #f8fafc;
+  font-weight: 600;
+}
+.cylone-prose blockquote {
+  margin: 0.85rem 0;
+  padding: 0.65rem 1rem;
+  border-radius: 0.65rem;
+  background: rgba(15, 28, 51, 0.55);
+  border: 1px solid rgba(59, 130, 246, 0.16);
+  color: #cbd5e1;
+}
+.cylone-prose hr {
+  border: none;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  margin: 1.1rem 0;
+}
+.cylone-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.85rem 0;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.cylone-prose th,
+.cylone-prose td {
+  text-align: left;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+.cylone-prose th {
+  color: #e2e8f0;
+  font-weight: 600;
+  background: rgba(15, 28, 51, 0.55);
+}
+
+/* Smooth cyclone logo rotation strictly on hover or active generation */
+@keyframes cycloneSpinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.cyclone-spin-active {
+  animation: cycloneSpinSlow 3.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cyclone-spin-active {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
